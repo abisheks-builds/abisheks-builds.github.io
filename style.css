@@ -34,6 +34,17 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+.work-card {
+  border: 1px solid #e8b86d;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.work-card h3 {
+  margin: 0 0 8px;
+}
+
 @media (max-width: 480px) {
   body {
     padding: 12px;
