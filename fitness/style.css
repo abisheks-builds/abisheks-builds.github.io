@@ -1,0 +1,246 @@
+:root {
+  --base: #0b0d0c;
+  --panel: #151916;
+  --text: #f1f3f0;
+  --muted: #98a19b;
+  --accent: #86e3a0;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  background: var(--base);
+  color: var(--text);
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 64px;
+}
+
+.brand {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+}
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 32px;
+}
+
+nav a:hover {
+  color: var(--text);
+}
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding: 96px 64px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 4.6vw, 60px);
+  line-height: 1.1;
+}
+
+.hero-image {
+  flex: 1;
+  height: auto;
+  overflow: hidden;
+  background: var(--panel);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--base);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 999px;
+}
+
+.text-link {
+  color: var(--accent);
+  text-decoration: underline;
+  margin-left: 24px;
+  white-space: nowrap;
+}
+
+.strip {
+  display: flex;
+  justify-content: space-between;
+  padding: 28px 64px;
+  border-top: 1px solid var(--panel);
+  border-bottom: 1px solid var(--panel);
+}
+
+.strip p {
+  margin: 0;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.benefits {
+  padding: 96px 64px;
+}
+
+.benefits h2 {
+  margin: 0 0 40px;
+  font-size: 46px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #2a2f2c;
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.membership {
+  padding: 96px 64px;
+  text-align: center;
+}
+
+.membership h2 {
+  margin: 0 0 40px;
+  font-size: 36px;
+}
+
+.price-card {
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  padding: 48px;
+}
+
+footer {
+  padding: 64px;
+  border-top: 1px solid var(--panel);
+}
+
+.footer-brand {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+}
+
+footer p {
+  color: var(--muted);
+}
+
+footer a {
+  color: var(--text);
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 24px;
+  }
+
+  nav a {
+    margin: 0 12px;
+  }
+
+  .hero {
+    flex-direction: column;
+    gap: 32px;
+    padding: 48px 24px;
+  }
+  .strip {
+    gap: 16px 32px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .strip p {
+    font-size: 16px;
+  }
+
+  .benefits,
+  .membership {
+    padding: 64px 24px;
+  }
+
+  .benefits h2,
+  .membership h2 {
+    font-size: 30px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    padding: 48px 24px;
+  }
+}
