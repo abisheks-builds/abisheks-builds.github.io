@@ -1,0 +1,508 @@
+/* Rebirth Garage: sample design for a made-up business.
+   Palette (decided 10 Dec 2026): Black / Silver / Gold.
+   Gold is for the main button, glow and small accents only.
+   Every colour lives here in :root; nothing below writes a colour value. */
+
+:root {
+  /* Black (about 60%) */
+  --black: #0b0b0c;
+  --black-2: #171718;
+  --slat: #252527;
+
+  /* Silver (about 30%) */
+  --silver: #d6d9e0;
+  --silver-dim: #8f8f94;
+  --white: #ffffff;
+
+  /* Gold (about 10%) */
+  --gold: #d4af37;
+  --on-gold: #0b0b0c;               /* text on the gold button */
+  --gold-glow: rgba(212, 175, 55, 0.35);
+
+  /* Faint tints */
+  --grid-line: rgba(214, 217, 224, 0.07);   /* a little more visible than before (was 0.04) */
+  --edge: rgba(214, 217, 224, 0.35);
+
+  /* Depth and detail (all decoration only, no text sits on these at full strength) */
+  --highlight: rgba(255, 255, 255, 0.28);   /* thin highlight on a slat's top edge */
+  --shadow-dark: rgba(0, 0, 0, 0.5);        /* slat lower shade and the vignette */
+  --grain: rgba(255, 255, 255, 0.03);       /* brushed-metal grain */
+  --sheen: rgba(214, 217, 224, 0.12);       /* soft sheen across the door */
+  --gold-spill: rgba(212, 175, 55, 0.22);    /* light under the lifted door */
+  --gold-line: rgba(212, 175, 55, 0.55);     /* hairlines, ticks, heading lines */
+  --crop: rgba(214, 217, 224, 0.8);         /* crop-mark corners */
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-bottom: 4.5rem;           /* room for the sticky bar on phones */
+  background-color: var(--black);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--silver);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+/* Soft dark vignette: darker edges. It sits behind all content (z-index -1),
+   so it only darkens the background and never lowers text contrast. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    transparent 55%,
+    var(--shadow-dark) 140%
+  );
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.sample-label {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--black-2);
+  border-bottom: 1px solid var(--edge);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* ---- Hero: the garage door lifts on load ---- */
+.shutter {
+  position: relative;
+  overflow: hidden;
+  padding: 3.5rem 1.5rem 3rem;
+  background: linear-gradient(180deg, var(--black-2), var(--black));
+  border-bottom: 3px solid var(--gold);
+  text-align: center;
+}
+
+.door {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* Brushed metal, top layer first: a thin highlight on each slat's top edge,
+     a dark shade at its lower edge, fine vertical grain, a soft sheen,
+     then the slats themselves (18px slat, 2px gap). */
+  background:
+    repeating-linear-gradient(to bottom, var(--highlight) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 15px,
+      var(--shadow-dark) 15px 18px,
+      transparent 18px 20px
+    ),
+    repeating-linear-gradient(90deg, var(--grain) 0 1px, transparent 1px 3px),
+    linear-gradient(
+      100deg,
+      transparent 5%,
+      var(--sheen) 28%,
+      transparent 48%,
+      var(--sheen) 70%,
+      transparent 95%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--slat) 0,
+      var(--slat) 18px,
+      var(--black) 18px,
+      var(--black) 20px
+    );
+  /* Gold light spilling from under the door. It belongs to the door's lower
+     edge, so it rises with the lift and simply stays on afterwards. */
+  border-bottom: 1px solid var(--gold-line);
+  box-shadow:
+    0 0.25rem 1.25rem var(--gold-spill),
+    0 1rem 3rem var(--gold-spill);
+  /* End state: lifted, with a strip of slats left at the top */
+  transform: translateY(-88%);
+  animation: lift 1.6s var(--ease) 0.3s backwards;
+}
+
+@keyframes lift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-88%);
+  }
+}
+
+.shutter-text {
+  position: relative;
+}
+
+.shutter h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.5rem, 1.2rem + 6vw, 4.5rem);
+  background: linear-gradient(180deg, var(--white), var(--silver) 50%, var(--silver-dim));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.subline {
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+/* ---- Main: builder first, then "Your build" ---- */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+}
+
+.builder h2,
+.sheet h2,
+.info h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+}
+
+/* A thin gold line runs on from each section heading */
+.builder h2::after,
+.sheet h2::after,
+.info h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold-line);
+}
+
+.demo-label {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--silver-dim);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cards {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.service-card {
+  --crop-color: var(--crop);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  align-items: start;
+  min-height: 2.75rem;
+  padding: 1rem;
+  border: 1px solid var(--silver);
+  border-radius: 10px;
+  background: var(--black);
+  cursor: pointer;
+}
+
+.service-card input {
+  grid-row: 1 / span 3;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--gold);
+}
+
+.service-card:has(input:checked) {
+  --crop-color: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 1.5rem var(--gold-glow);
+}
+
+.service-card:focus-within {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.service-name {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+
+.service-desc {
+  grid-column: 2;
+}
+
+.service-price {
+  grid-column: 2;
+  font-size: 0.875rem;
+  color: var(--silver-dim);
+}
+
+/* ---- Your build: dark gradient panel, no car photo ---- */
+.sheet {
+  --crop-color: var(--crop);
+  position: relative;
+  align-self: start;
+  padding: 1.5rem;
+  border: 1px solid var(--silver);
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--black-2), var(--black));
+}
+
+.build-empty {
+  margin: 0 0 1rem;
+}
+
+.build-list {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.estimate {
+  margin: 0 0 1rem;
+}
+
+.estimate strong {
+  display: block;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 1.75rem;
+  color: var(--gold);
+}
+
+.fine-print {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  color: var(--silver-dim);
+}
+
+/* ---- Buttons: gold is the main button ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.5rem;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 0 0 1.5rem var(--gold-glow);
+}
+
+/* ---- Why us and Contact ---- */
+.info {
+  padding: 0 1rem 2rem;
+}
+
+.why {
+  margin: 0 0 2rem;
+  padding-left: 1.25rem;
+}
+
+.contact {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  scroll-margin-top: 1rem;
+}
+
+.contact div {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+
+.contact dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact dd {
+  margin: 0;
+}
+
+#contact {
+  scroll-margin-top: 1rem;
+}
+
+footer {
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---- Crop-mark corners on the service cards and the Your build panel ---- */
+.service-card::before,
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--crop-color), var(--crop-color)) top left / 10px 1px no-repeat,
+    linear-gradient(var(--crop-color), var(--crop-color)) top left / 1px 10px no-repeat,
+    linear-gradient(var(--crop-color), var(--crop-color)) top right / 10px 1px no-repeat,
+    linear-gradient(var(--crop-color), var(--crop-color)) top right / 1px 10px no-repeat,
+    linear-gradient(var(--crop-color), var(--crop-color)) bottom left / 10px 1px no-repeat,
+    linear-gradient(var(--crop-color), var(--crop-color)) bottom left / 1px 10px no-repeat,
+    linear-gradient(var(--crop-color), var(--crop-color)) bottom right / 10px 1px no-repeat,
+    linear-gradient(var(--crop-color), var(--crop-color)) bottom right / 1px 10px no-repeat;
+}
+
+/* ---- Gold hairline dividers with small tick marks between sections ---- */
+.builder::after,
+.info::before,
+.why::after {
+  content: "";
+  display: block;
+  height: 9px;
+  background:
+    linear-gradient(var(--gold-line), var(--gold-line)) 0 4px / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--gold-line) 0 1px, transparent 1px 3rem) 0 0 / 100% 9px no-repeat;
+}
+
+.builder::after {
+  margin-top: 1.5rem;          /* phone only: between the builder and Your build */
+}
+
+.info::before {
+  margin-bottom: 1.5rem;       /* between the builder area and Why us */
+}
+
+.why {
+  position: relative;
+  margin: 0;
+  padding: 0 0 2rem 1.25rem;
+}
+
+.why::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;                     /* full width of the list box, in line with the headings */
+}
+
+/* ---- Phone: sticky Call and WhatsApp bar ---- */
+.sticky-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--black-2);
+  border-top: 1px solid var(--gold);
+}
+
+.sticky-bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--silver);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sticky-bar .btn {
+  border-color: var(--gold);
+  box-shadow: none;
+}
+
+/* ---- Desktop: two columns, no sticky bar ---- */
+@media (min-width: 56em) {
+  body {
+    padding-bottom: 0;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 1.5rem;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 2rem 1.5rem;
+  }
+
+  .sheet {
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .info {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .contact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sticky-bar {
+    display: none;
+  }
+
+  .builder::after {
+    display: none;             /* on desktop the builder and the sheet sit side by side */
+  }
+}
+
+/* ---- Reduced motion: final state, no animation ---- */
+@media (prefers-reduced-motion: reduce) {
+  .door {
+    animation: none;
+  }
+}

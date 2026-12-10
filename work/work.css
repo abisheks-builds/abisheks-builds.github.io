@@ -1,0 +1,317 @@
+/* Work pages: page-only rules for the Work index and the Case Files.
+   Shared parts (header, footer, dark block, tags, reveal) are in ../site-shared/components.css.
+   Colours, fonts, spacing and motion come from ../site-shared/tokens.css.
+   No colour values are written in this file. */
+
+/* ---- Current page in the nav ---- */
+.nav-list a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* ---- Page head: red vertical line, headline, line ---- */
+.page-head {
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.page-head-inner {
+  border-left: 0.25rem solid var(--accent);
+  padding-left: var(--space-4);
+  min-width: 0;
+}
+
+.page-head h1 {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-display);
+  text-wrap: balance;
+}
+
+.page-head .lead {
+  max-width: 36rem;
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-lg);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+/* ---- Workshop Wall: index cards ---- */
+.wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0 0 var(--space-9);
+  list-style: none;
+}
+
+.wall-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 12rem;
+  padding: var(--space-5);
+  border: var(--border) solid var(--black);
+  background-color: var(--bg);
+  transition: transform var(--dur-base) var(--ease-soft);
+}
+
+.wall-card.is-planned {
+  border-style: dashed;
+}
+
+.wall-num {
+  font-family: var(--font-head);
+  font-size: var(--text-h2);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+}
+
+.wall-card h2 {
+  margin: 0;
+  font-size: var(--text-h2);
+  line-height: 1.1;
+}
+
+.wall-card p {
+  margin: 0;
+}
+
+.wall-card h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);   /* the link itself is at least 44px tall */
+  text-decoration: none;
+}
+
+/* the whole card is clickable */
+.wall-card h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.wall-card h2 a:focus-visible {
+  outline: none;
+}
+
+.wall-card:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wall-more {
+  margin-top: auto;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.wall-card:has(a:hover) {
+  transform: translateY(-0.25rem);
+}
+
+/* ---- Case File ---- */
+.case {
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.case .eyebrow {
+  margin-bottom: var(--space-3);
+}
+
+.case h1 {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-display);
+  text-wrap: balance;
+}
+
+.case .lead {
+  max-width: 40rem;
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-lg);
+}
+
+/* Preview panel with crop marks */
+.preview {
+  position: relative;
+  margin: 0 0 var(--space-7);
+  padding: var(--space-4);
+}
+
+.preview-frame {
+  position: relative;
+}
+
+.preview img {
+  width: 100%;
+  height: auto;
+  border: var(--border) solid var(--black);
+}
+
+.preview-empty {
+  display: grid;
+  place-items: center;
+  min-height: 14rem;
+  border: var(--border) dashed var(--black);
+  background-color: var(--bg);
+  font-family: var(--font-head);
+  font-size: var(--text-h2);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  text-align: center;
+}
+
+.preview figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.crop {
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0 solid var(--black);
+}
+
+.crop-tl { top: -0.75rem; left: -0.75rem; border-top-width: 2px; border-left-width: 2px; }
+.crop-tr { top: -0.75rem; right: -0.75rem; border-top-width: 2px; border-right-width: 2px; }
+.crop-bl { bottom: -0.75rem; left: -0.75rem; border-bottom-width: 2px; border-left-width: 2px; }
+.crop-br { bottom: -0.75rem; right: -0.75rem; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* Four-box spec table */
+.spec {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 var(--space-7);
+  border: var(--border) solid var(--black);
+  background-color: var(--bg);
+}
+
+.spec > div {
+  padding: var(--space-4);
+  border: 0 solid var(--black);
+}
+
+.spec > div:nth-child(odd) {
+  border-right-width: var(--border);
+}
+
+.spec > div:nth-child(n + 3) {
+  border-top-width: var(--border);
+}
+
+.spec dt {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.spec dd {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-6);
+  border: var(--border) solid var(--red);
+  background-color: var(--red);
+  color: var(--on-accent);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.button[aria-disabled="true"] {
+  border: var(--border) dashed var(--black);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.actions {
+  margin: 0 0 var(--space-8);
+}
+
+/* Previous and next */
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  border-top: var(--border) solid var(--black);
+  padding-top: var(--space-4);
+}
+
+.pager a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  padding-block: var(--space-2);
+  text-decoration: none;
+}
+
+.pager a:hover .pager-name {
+  text-decoration: underline;
+}
+
+.pager-next {
+  text-align: right;
+}
+
+.pager-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.pager-name {
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+/* ---- Wider screens ---- */
+@media (min-width: 48em) {
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spec {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .spec > div {
+    border-right-width: var(--border);
+    border-top-width: 0;
+  }
+
+  .spec > div:last-child {
+    border-right-width: 0;
+  }
+}
+
+/* ---- Reduced motion: final state, no animation ---- */
+@media (prefers-reduced-motion: reduce) {
+  .wall-card {
+    transition: none;
+  }
+}

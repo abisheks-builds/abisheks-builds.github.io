@@ -1,0 +1,134 @@
+/* base.css: reset and defaults shared by Home and Work.
+   Link order: tokens.css, then base.css, then the page's own style.css.
+   No colours are written here; they all come from tokens.css. */
+
+/* ---- Reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+p, figure, blockquote, dl, dd, ul, ol {
+  margin: 0;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ---- Page defaults ---- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* No scroll-behavior: smooth, so reduced-motion users never get animated scrolling. */
+}
+
+body {
+  min-height: 100vh;   /* fallback for browsers without svh */
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Grid background (CSS only, scrolls with the page) ----
+   Faint lines every --grid-cell are drawn on the page background.
+   One "+" mark sits on every 4th crossing (a tile of 4 x 4 cells). */
+html {
+  position: relative;
+  --grid-tile: calc(var(--grid-cell) * 4);
+}
+
+body {
+  background-image:
+    linear-gradient(var(--line) 0 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 0 1px, transparent 1px);
+  background-size: var(--grid-cell) var(--grid-cell);
+}
+
+/* The "+" marks: full 1px lines every tile, then a mask keeps only a small
+   square around each crossing, so just the "+" shape stays visible. */
+html::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;            /* behind all content, above the page background */
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--mark) 0 1px, transparent 1px),
+    linear-gradient(90deg, var(--mark) 0 1px, transparent 1px);
+  background-size: var(--grid-tile) var(--grid-tile);
+  -webkit-mask-image:
+    linear-gradient(90deg, var(--black) 0 calc(var(--mark-size) / 2 + 1px), transparent 0 calc(100% - var(--mark-size) / 2), var(--black) 0),
+    linear-gradient(var(--black) 0 calc(var(--mark-size) / 2 + 1px), transparent 0 calc(100% - var(--mark-size) / 2), var(--black) 0);
+  -webkit-mask-size: var(--grid-tile) var(--grid-tile);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, var(--black) 0 calc(var(--mark-size) / 2 + 1px), transparent 0 calc(100% - var(--mark-size) / 2), var(--black) 0),
+    linear-gradient(var(--black) 0 calc(var(--mark-size) / 2 + 1px), transparent 0 calc(100% - var(--mark-size) / 2), var(--black) 0);
+  mask-size: var(--grid-tile) var(--grid-tile);
+  mask-composite: intersect;
+}
+
+/* ---- Headings: big and tight. Sizes are set per page with the --text-* tokens. ---- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+a {
+  color: inherit;
+}
+
+/* ---- Keyboard focus: clear red outline ---- */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---- Helpers ---- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

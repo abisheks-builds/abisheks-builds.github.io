@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rebirth Garage | Sample design</title>
+    <meta
+      name="description"
+      content="Sample design for a made-up car detailing business. Tick the services you want and see a demo estimate."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <p class="sample-label">
+      Sample design for a made-up business. Not a real studio.
+    </p>
+
+    <!-- Hero: the garage door lifts on load (CSS only) -->
+    <header class="shutter">
+      <div class="door" aria-hidden="true"></div>
+      <div class="shutter-text">
+        <h1>Rebirth Garage</h1>
+        <p class="tagline">Give your car a second life.</p>
+        <p class="subline">
+          Deep cleaning, paint care and interior work, done by hand, for cars
+          that deserve more than a quick wash.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <!-- Service Builder: builder comes first, so it is first on a phone -->
+      <section class="builder" aria-labelledby="builder-title">
+        <h2 id="builder-title">Service builder</h2>
+        <p class="demo-label">Demo prices, not real.</p>
+
+        <form id="builder" class="cards">
+          <label class="service-card">
+            <input
+              type="checkbox"
+              name="service"
+              value="Exterior wash and polish"
+              data-min="100"
+              data-max="200"
+            />
+            <span class="service-name">Exterior wash and polish</span>
+            <span class="service-desc"
+              >A careful hand wash, then polish to bring back the shine.</span
+            >
+            <span class="service-price">Demo price: RM 100 to 200</span>
+          </label>
+
+          <label class="service-card">
+            <input
+              type="checkbox"
+              name="service"
+              value="Dent and scratch care"
+              data-min="150"
+              data-max="400"
+            />
+            <span class="service-name">Dent and scratch care</span>
+            <span class="service-desc"
+              >Small dents and light scratches treated so the panel looks clean
+              again. Bigger damage is quoted after an inspection.</span
+            >
+            <span class="service-price">Demo price: RM 150 to 400</span>
+          </label>
+
+          <label class="service-card">
+            <input
+              type="checkbox"
+              name="service"
+              value="Tyre, wheel and trim refresh"
+              data-min="80"
+              data-max="150"
+            />
+            <span class="service-name">Tyre, wheel and trim refresh</span>
+            <span class="service-desc"
+              >Tyres dressed, wheels cleaned, faded plastic trim brought
+              back.</span
+            >
+            <span class="service-price">Demo price: RM 80 to 150</span>
+          </label>
+
+          <label class="service-card">
+            <input
+              type="checkbox"
+              name="service"
+              value="Interior deep clean"
+              data-min="200"
+              data-max="350"
+            />
+            <span class="service-name">Interior deep clean</span>
+            <span class="service-desc"
+              >Seats, carpets, dashboard and roof lining cleaned and
+              freshened.</span
+            >
+            <span class="service-price">Demo price: RM 200 to 350</span>
+          </label>
+
+          <label class="service-card">
+            <input
+              type="checkbox"
+              name="service"
+              value="Interior repair and upgrades"
+              data-min="250"
+              data-max="600"
+            />
+            <span class="service-name">Interior repair and upgrades</span>
+            <span class="service-desc"
+              >A damaged seat or panel patched, and upgrades discussed with you
+              before any work starts.</span
+            >
+            <span class="service-price">Demo price: RM 250 to 600</span>
+          </label>
+        </form>
+      </section>
+
+      <!-- Your build: live list, estimate and WhatsApp button -->
+      <aside class="sheet" aria-labelledby="sheet-title">
+        <h2 id="sheet-title">Your build</h2>
+
+        <div id="build" aria-live="polite">
+          <p id="build-empty" class="build-empty">
+            Tick services on the left to build your list.
+          </p>
+          <ul id="build-list" class="build-list"></ul>
+          <p class="estimate">
+            Estimate:
+            <strong id="est-total">Pick a service to see an estimate</strong>
+          </p>
+        </div>
+
+        <noscript>
+          <p class="demo-label">
+            The estimate needs JavaScript. Every service and its demo price is
+            listed on the left.
+          </p>
+        </noscript>
+
+        <p class="demo-label">
+          Demo prices, not real. A real studio would confirm every price after
+          a free inspection.
+        </p>
+
+        <a
+          class="btn js-wa"
+          href="https://wa.me/?text=Hi%20Rebirth%20Garage%20(sample)%2C%20I%20would%20like%20to%20ask%20about%20your%20services."
+          >WhatsApp us</a
+        >
+        <p class="fine-print">
+          Demo only: this opens WhatsApp with your list. No real number is
+          attached.
+        </p>
+      </aside>
+    </main>
+
+    <section class="info">
+      <h2>Why us</h2>
+      <ul class="why">
+        <li>Free inspection and a written quote before any work.</li>
+        <li>Clear price range for each service.</li>
+        <li>Photos of your car before and after the job.</li>
+      </ul>
+
+      <h2 id="contact">Contact</h2>
+      <dl class="contact">
+        <div><dt>Phone</dt><dd>[placeholder number]</dd></div>
+        <div><dt>WhatsApp</dt><dd>[placeholder number]</dd></div>
+        <div><dt>Area served</dt><dd>[placeholder area]</dd></div>
+        <div><dt>Opening hours</dt><dd>[placeholder hours]</dd></div>
+      </dl>
+    </section>
+
+    <footer>
+      <p>Rebirth Garage. Sample design.</p>
+    </footer>
+
+    <!-- Phone only: sticky Call and WhatsApp bar -->
+    <div class="sticky-bar">
+      <a href="#contact">Call now</a>
+      <a
+        class="btn js-wa"
+        href="https://wa.me/?text=Hi%20Rebirth%20Garage%20(sample)%2C%20I%20would%20like%20to%20ask%20about%20your%20services."
+        >WhatsApp us</a
+      >
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

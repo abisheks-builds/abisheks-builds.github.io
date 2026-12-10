@@ -1,0 +1,256 @@
+/* components.css: parts shared by Home and Work.
+   Link order: tokens.css, base.css, components.css, then the page's own CSS.
+   Colours, fonts, spacing and motion come from tokens.css; no colour values here. */
+
+/* ---- Skip link: hidden until focused ---- */
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: var(--space-2);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  background: var(--black);
+  color: var(--concrete);
+  transform: translateY(-300%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* ---- Header ---- */
+.site-header {
+  padding-block: var(--space-2);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Load reveal: one staggered rise (opacity + transform only) ---- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  /* backwards (not both): after the rise, normal styles apply again, so hover transforms still work */
+  animation: rise var(--dur-slow) var(--ease-soft) backwards;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* Accent word in a headline: large text only (red on concrete is 4.2:1) */
+.accent {
+  color: var(--accent);
+}
+
+/* ---- Sections ---- */
+.section {
+  padding-block: var(--space-8);
+}
+
+.eyebrow {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+}
+
+.section h2,
+.dark h2 {
+  margin-bottom: var(--space-6);
+  font-size: var(--text-h1);
+}
+
+.subhead {
+  margin: var(--space-7) 0 var(--space-5);
+  font-size: var(--text-h2);
+}
+
+/* ---- Cards and tags ---- */
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: var(--border) solid var(--black);
+  background-color: var(--bg);
+}
+
+.card h3,
+.card h4 {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.card p {
+  margin: 0;
+}
+
+.tag {
+  padding: var(--space-1) var(--space-2);
+  border: var(--border) solid var(--black);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.tag-live {
+  border-color: var(--red);
+  background-color: var(--red);
+  color: var(--on-accent);
+}
+
+.step-num {
+  font-family: var(--font-head);
+  font-size: var(--text-h2);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+}
+
+/* ---- Dark block: Contact and Connect ---- */
+.dark {
+  background-color: var(--black);
+  color: var(--concrete);
+}
+
+.dark section {
+  padding-block: var(--space-8);
+}
+
+.dark section + section {
+  padding-top: 0;
+}
+
+.dark :focus-visible {
+  outline-color: var(--red-bright);
+}
+
+.dark-lead {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-lg);
+}
+
+.mail {
+  display: inline-block;
+  min-height: var(--tap);
+  font-family: var(--font-head);
+  font-size: var(--text-h2);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  color: var(--red-bright);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+.connect-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.connect-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding-inline: var(--space-5);
+  border: var(--border) solid var(--concrete);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.connect-list a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  padding-block: var(--space-6);
+  background-color: var(--bg);
+  font-size: var(--text-sm);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---- Wider screens ---- */
+@media (min-width: 48em) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---- Reduced motion: final state, no animation ---- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}

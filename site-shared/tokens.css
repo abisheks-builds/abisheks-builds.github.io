@@ -1,0 +1,85 @@
+/* tokens.css: shared design tokens for Home and Work.
+   Link this file BEFORE a page's own style.css.
+   Colours are only defined here; no other file hard-codes a colour. */
+
+:root {
+  /* ---- Colours: the three decided brand colours ---- */
+  --concrete: #E8E7E3;        /* about 60%: page background */
+  --black: #151515;           /* about 30%: text, rules, dark blocks */
+  --red: #D41E24;             /* about 10%: accent on LIGHT backgrounds */
+  --red-bright: #FB2D2F;      /* red on dark backgrounds only, #D41E24 on light */
+  --white: #FFFFFF;           /* text on red buttons (5.2:1) */
+
+  /* Red as TEXT on concrete is only 4.2:1: use it for large or bold text only. */
+
+  /* ---- Colours: faint tints for the grid and "+" marks ---- */
+  --line: rgba(21, 21, 21, 0.08);        /* faint grid lines */
+  --line-strong: rgba(21, 21, 21, 0.18); /* card borders, dividers */
+  --mark: rgba(21, 21, 21, 0.35);        /* "+" marks and crop marks */
+  --red-tint: rgba(212, 30, 36, 0.12);   /* soft red highlight */
+
+  /* ---- Colours: roles (pages use these names) ---- */
+  --bg: var(--concrete);
+  --text: var(--black);
+  --accent: var(--red);
+  --on-accent: var(--white);
+
+  /* ---- Fonts ----
+     The Google Fonts <link> tags go in each HTML page, not here.
+     Pages will request: Archivo for headlines, Inter for body text. */
+  --font-head: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* ---- Type scale ----
+     Big sizes use clamp(min, preferred, max). The display size is about
+     42px at 375px wide and stops growing at 104px on wide screens. */
+  --text-display: clamp(2.5rem, 1.2rem + 6vw, 6.5rem);
+  --text-h1: clamp(2rem, 1.2rem + 4vw, 4rem);
+  --text-h2: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  --text-lg: 1.125rem;
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  --leading-tight: 0.95;      /* big headlines */
+  --leading-body: 1.55;       /* paragraphs */
+  --tracking-tight: -0.03em;  /* big headlines */
+  --tracking-label: 0.08em;   /* small uppercase labels */
+
+  /* ---- Spacing scale ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* ---- Layout ---- */
+  --gutter: clamp(1rem, 4vw, 2rem);  /* 16px at 375px wide */
+  --max-width: 72rem;                /* widest content column (1152px) */
+  --tap: 2.75rem;                    /* 44px minimum tap target */
+  --grid-cell: 4rem;                 /* size of one faint grid square */
+  --mark-size: 0.75rem;              /* "+" mark arm length */
+  --border: 1px;
+
+  /* ---- Motion: soft easing; animate transform and opacity only ---- */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.2s;
+  --dur-base: 0.5s;
+  --dur-slow: 0.9s;
+  --stagger: 0.08s;                  /* delay between items in a reveal */
+}
+
+/* Reduced motion: every duration and delay becomes zero (final state, no animation). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0s;
+    --dur-base: 0s;
+    --dur-slow: 0s;
+    --stagger: 0s;
+  }
+}

@@ -1,108 +1,179 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abishek | Websites for small businesses</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main>
-      <section class="hero" id="top">
-        <div class="container">
-          <div class="hero-grid">
-            <div class="hero-text">
-              <p class="eyebrow">Web design for small businesses</p>
-              <h1>
-                Websites that help small businesses<span class="highlight">
-                  get found and get customers.</span
-                >
-              </h1>
-              <p class="lead">
-                I design and build clean, fast websites that look good on every
-                phone.
-              </p>
-              <div class="hero-actions">
-                <a class="button" href="#work">See my work</a>
-                <a class="text-link" href="#contact">Get in touch</a>
-              </div>
-            </div>
-            <aside class="hero-card">
-              <p class="card-label">What you get</p>
-              <ul class="card-list">
-                <li>Clear, fast pages that work on every phone</li>
-                <li>Wording that explains your business simply</li>
-                <li>Set up so people can find you</li>
-              </ul>
-            </aside>
-          </div>
-        </div>
-      </section>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abishek | I build pages people act on.</title>
+  <meta name="description" content="Abishek builds one-page websites and small tools for local businesses.">
 
-      <section class="work" id="work">
-        <div class="container">
-          <h2>My work</h2>
-          <article class="project-card">
-            <img
-              class="project-image"
-              src="northline-preview.png"
-              alt="screenshot of the Northline Fitness sample landing page"
-            />
-            <div class="project-body">
-              <h3>Northline Fitness (sample)</h3>
-              <p>
-                Landing page for a gym (sample design). HTML and CSS, responsive
-                for phone and desktop.
-              </p>
-              <a
-                class="button"
-                href="https://abisheks-builds.github.io/fitness/"
-                >View live sample</a
-              >
-            </div>
-          </article>
-        </div>
-      </section>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
-      <section class="skills" id="skills">
-        <div class="container">
-          <h2>What I can do</h2>
-          <div class="skills-grid">
-            <article class="skill-card">
-              <h3>Landing pages</h3>
-              <p>One clear page that explains what you offer and how people can reach you.</p>
-            </article>
-            <article class="skill-card">
-              <h3>Small web tools</h3>
-              <p>Simple tools, like a price calculator or an enquiry form, made to fit your business.</p>
-            </article>
-            <article class="skill-card">
-              <h3>Simple automations</h3>
-              <p>Small scripts that handle repeated tasks, so you spend less time on them.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="contact" id="contact">
-        <div class="container">
-          <h2>Let's talk</h2>
-          <p class="contact-text">
-            Tell me about your business and what you need. I will reply by email.
-          </p>
-          <a class="button" href="mailto:abishekbuilds@gmail.com">Email me</a>
-          <ul class="social-links">
-            <li><a href="https://github.com/abisheks-builds">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/abisheks-builds">LinkedIn</a></li>
-            <li><a href="https://x.com/abishek_builds">X</a></li>
-              <li><a href="https://www.instagram.com/abishek.builds">Instagram</a></li>
-          </ul>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div class="container">
-        <p>Abishek. Websites for small businesses.</p>
+  <link rel="stylesheet" href="site-shared/tokens.css">
+  <link rel="stylesheet" href="site-shared/base.css">
+  <link rel="stylesheet" href="site-shared/components.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top">Abishek</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="work/">Work</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: data plate, headline, index rows, photo -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <dl class="plate reveal" style="--i:0">
+          <div><dt>Name</dt><dd>Abishek</dd></div>
+          <div><dt>Base</dt><dd>Chennai, India</dd></div>
+          <div><dt>Builds</dt><dd>Websites, small tools</dd></div>
+          <div><dt>Status</dt><dd>Open to projects</dd></div>
+        </dl>
+
+        <h1 id="hero-title" class="reveal" style="--i:1">I build pages people <span class="accent">act on.</span></h1>
+        <p class="lead reveal" style="--i:2">One-page websites and small tools for local businesses.</p>
+
+        <nav class="index reveal" style="--i:3" aria-label="Page index">
+          <ol>
+            <li><a href="work/"><span class="index-num">01</span><span class="index-label">Work</span><span class="index-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="#capabilities"><span class="index-num">02</span><span class="index-label">Capabilities</span><span class="index-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="#process"><span class="index-num">03</span><span class="index-label">Process</span><span class="index-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="#contact"><span class="index-num">04</span><span class="index-label">Contact</span><span class="index-arrow" aria-hidden="true">&rarr;</span></a></li>
+          </ol>
+        </nav>
       </div>
-    </footer>
-  </body>
+
+      <figure class="hero-art reveal" style="--i:4">
+        <!-- Decorative wireframe mesh -->
+        <svg class="mesh" viewBox="-50 -30 500 470" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
+          <path d="M-40 0 L20 11 L80 16 L140 11 L200 -1 L260 -12 L320 -16 L380 -10 L440 2"/>
+          <path d="M-30 58 L28 65 L85 64 L143 54 L200 42 L258 34 L315 37 L373 47 L430 59"/>
+          <path d="M-20 113 L35 116 L90 108 L145 96 L200 86 L255 85 L310 93 L365 105 L420 114"/>
+          <path d="M-10 166 L43 162 L95 151 L148 139 L200 134 L253 139 L305 150 L358 162 L410 166"/>
+          <path d="M0 215 L50 205 L100 193 L150 185 L200 186 L250 196 L300 208 L350 215 L400 214"/>
+          <path d="M10 260 L58 247 L105 237 L153 234 L200 241 L248 253 L295 264 L343 266 L390 258"/>
+          <path d="M20 302 L65 290 L110 284 L155 288 L200 299 L245 311 L290 316 L335 312 L380 300"/>
+          <path d="M30 344 L73 335 L115 335 L158 344 L200 356 L243 365 L285 364 L328 355 L370 343"/>
+          <path d="M40 388 L80 384 L120 390 L160 402 L200 413 L240 416 L280 409 L320 397 L360 387"/>
+          <path d="M-40 0 L-30 58 L-20 113 L-10 166 L0 215 L10 260 L20 302 L30 344 L40 388"/>
+          <path d="M20 11 L28 65 L35 116 L43 162 L50 205 L58 247 L65 290 L73 335 L80 384"/>
+          <path d="M80 16 L85 64 L90 108 L95 151 L100 193 L105 237 L110 284 L115 335 L120 390"/>
+          <path d="M140 11 L143 54 L145 96 L148 139 L150 185 L153 234 L155 288 L158 344 L160 402"/>
+          <path d="M200 -1 L200 42 L200 86 L200 134 L200 186 L200 241 L200 299 L200 356 L200 413"/>
+          <path d="M260 -12 L258 34 L255 85 L253 139 L250 196 L248 253 L245 311 L243 365 L240 416"/>
+          <path d="M320 -16 L315 37 L310 93 L305 150 L300 208 L295 264 L290 316 L285 364 L280 409"/>
+          <path d="M380 -10 L373 47 L365 105 L358 162 L350 215 L343 266 L335 312 L328 355 L320 397"/>
+          <path d="M440 2 L430 59 L420 114 L410 166 L400 214 L390 258 L380 300 L370 343 L360 387"/>
+        </svg>
+
+        <div class="photo">
+          <img src="abishek.jpg" width="800" height="800" alt="Portrait of Abishek">
+          <span class="crop crop-tl" aria-hidden="true"></span>
+          <span class="crop crop-tr" aria-hidden="true"></span>
+          <span class="crop crop-bl" aria-hidden="true"></span>
+          <span class="crop crop-br" aria-hidden="true"></span>
+        </div>
+      </figure>
+    </section>
+
+    <!-- 02 Capabilities -->
+    <section id="capabilities" class="section container" aria-labelledby="capabilities-title">
+      <p class="eyebrow">02</p>
+      <h2 id="capabilities-title">Capabilities</h2>
+      <ul class="cards cards-2">
+        <li class="card">
+          <h3>One-page websites</h3>
+          <p>A clear call button, a WhatsApp or quote form, and a layout that works on phones.</p>
+        </li>
+        <li class="card">
+          <h3>Built for phones</h3>
+          <p>Pages are checked at phone width first, with readable text and buttons that are easy to tap.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 03 Process -->
+    <section id="process" class="section container" aria-labelledby="process-title">
+      <p class="eyebrow">03</p>
+      <h2 id="process-title">Process</h2>
+
+      <h3 class="subhead">What I'm building</h3>
+      <ul class="cards">
+        <li class="card">
+          <span class="tag tag-live">Live</span>
+          <h4>Portfolio and a sample</h4>
+          <p>My portfolio, and Northline Fitness, a sample page for a made-up business.</p>
+        </li>
+        <li class="card">
+          <span class="tag">In progress</span>
+          <h4>Rebirth Garage</h4>
+          <p>A sample page for a made-up car detailing business, with a service builder.</p>
+        </li>
+        <li class="card">
+          <span class="tag">Coming soon</span>
+          <h4>WhatsApp link tool</h4>
+          <p>A small free tool that turns a phone number and a message into a ready WhatsApp link.</p>
+        </li>
+      </ul>
+
+      <h3 class="subhead">How a project runs</h3>
+      <ol class="cards steps">
+        <li class="card">
+          <span class="step-num">01</span>
+          <h4>Quote</h4>
+          <p>A fixed price for a fixed scope, agreed before I start.</p>
+        </li>
+        <li class="card">
+          <span class="step-num">02</span>
+          <h4>50% upfront</h4>
+          <p>Half before I start the work.</p>
+        </li>
+        <li class="card">
+          <span class="step-num">03</span>
+          <h4>Two revisions</h4>
+          <p>Two rounds of changes are included.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 04 Contact and Connect (dark block) -->
+    <div class="dark">
+      <section id="contact" class="container" aria-labelledby="contact-title">
+        <p class="eyebrow">04</p>
+        <h2 id="contact-title">Contact</h2>
+        <p class="dark-lead">Tell me what your page needs to do.</p>
+        <a class="mail" href="mailto:abishekbuilds@gmail.com">abishekbuilds@gmail.com</a>
+      </section>
+
+      <section id="connect" class="container" aria-labelledby="connect-title">
+        <h2 id="connect-title">Connect</h2>
+        <p class="dark-lead">Find me elsewhere.</p>
+        <ul class="connect-list">
+          <li><a href="https://www.linkedin.com/in/abisheks-builds" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://x.com/abishek_builds" rel="noopener">X</a></li>
+          <li><a href="https://www.instagram.com/abishek.builds" rel="noopener">Instagram</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Abishek. Built with HTML and CSS. AI-assisted, human-checked.</p>
+    </div>
+  </footer>
+</body>
 </html>
