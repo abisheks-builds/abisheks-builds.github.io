@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spirit Level Works | Sample design for a made-up business</title>
+  <meta name="description" content="Sample design for a made-up business: a plumbing and home renovation page with six trades, a five-step visit process and a request form.">
+  <script>
+    /* adds the "js" class; removes it again if script.js has not started after 2.5 s (failsafe: nothing stays hidden) */
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!window.plwReady) document.documentElement.classList.remove('js');
+    }, 2500);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Spirit Level Works, back to top">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">Spirit Level Works</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#visit">Request a visit</a>
+    </nav>
+    <a class="btn btn-blue btn-sm" href="#visit">Request a visit</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. HERO -->
+<section class="hero grid-bg">
+  <div class="wrap hero-row">
+    <div class="hero-copy">
+      <p class="eyebrow rv" data-hero>PLUMBING &amp; HOME RENOVATION</p>
+      <h1>
+        <span class="line rv" data-hero>Precision plumbing &amp; home renovations,</span>
+        <span class="line blue rv" data-hero>quoted in writing before work begins.</span>
+      </h1>
+      <p class="lead rv" data-hero>Tested pipework and tidy waterproofing, done by people who visit first and put the price on paper before anything starts.</p>
+      <div class="btn-row rv" data-hero>
+        <a class="btn btn-blue shine" href="#visit">Request a visit</a>
+        <a class="btn btn-ghost" href="#services">Explore 6 trades</a>
+      </div>
+      <ul class="facts rv" data-hero>
+        <li>Site visit first</li>
+        <li>Quote in writing</li>
+        <li>Tidy handover</li>
+      </ul>
+    </div>
+
+    <div class="standards rv" data-hero data-slide>
+      <div class="standards-card" id="tilt">
+        <p class="mono-label"><span>Site Standards</span><span>SPEC 01-03</span></p>
+        <ol class="spec-list">
+          <li class="rv" data-hero>
+            <span class="spec-no">01</span>
+            <div><h2>Tested pipework</h2><p>Runs and joints are checked before walls are closed.</p></div>
+          </li>
+          <li class="rv" data-hero>
+            <span class="spec-no">02</span>
+            <div><h2>Tidy waterproofing</h2><p>Wet areas are sealed and left clean for the next trade.</p></div>
+          </li>
+          <li class="rv" data-hero>
+            <span class="spec-no">03</span>
+            <div><h2>Agreed in writing</h2><p>Scope and price are written down before work starts.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SERVICES -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">SERVICES</p>
+      <h2 class="h2">Six trades under one roof</h2>
+      <p class="sub">One visit, one written quote, one team to call. Pick a trade and the request form fills in for you.</p>
+    </div>
+
+    <ul class="cards">
+      <li class="card crop rv">
+        <span class="card-no">01</span>
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 7h9a3 3 0 0 1 3 3v2"/><path d="M4 7v4"/><path d="M16 12h4"/><path d="M18 12v3a2 2 0 0 1-4 0"/><path d="M14 19c0 1 1 2 2 2s2-1 2-2"/></svg>
+        </span>
+        <h3>Plumbing repairs</h3>
+        <p>Leaks, taps, drains, cisterns and water heaters, fixed and tested.</p>
+        <a class="pick" href="#visit" data-trade="Plumbing repairs">Select trade <span aria-hidden="true">&rarr;</span></a>
+      </li>
+      <li class="card crop rv">
+        <span class="card-no">02</span>
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg>
+        </span>
+        <h3>Bathroom and room renovations</h3>
+        <p>Strip-out, layout, fittings and finishing for bathrooms, kitchens and rooms.</p>
+        <a class="pick" href="#visit" data-trade="Bathroom and room renovations">Select trade <span aria-hidden="true">&rarr;</span></a>
+      </li>
+      <li class="card crop rv">
+        <span class="card-no">03</span>
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><path d="M13 17h8M17 13v8"/></svg>
+        </span>
+        <h3>Tiling and waterproofing</h3>
+        <p>Membranes, falls and tile laying for floors, walls and wet areas.</p>
+        <a class="pick" href="#visit" data-trade="Tiling and waterproofing">Select trade <span aria-hidden="true">&rarr;</span></a>
+      </li>
+      <li class="card crop rv">
+        <span class="card-no">04</span>
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18"/><path d="M3 5v3h18V5"/><path d="M8 8v13M16 8v13"/><path d="M8 14h8"/></svg>
+        </span>
+        <h3>Ceilings and partitions</h3>
+        <p>False ceilings, light partitions and board work, ready for paint.</p>
+        <a class="pick" href="#visit" data-trade="Ceilings and partitions">Select trade <span aria-hidden="true">&rarr;</span></a>
+      </li>
+      <li class="card crop rv">
+        <span class="card-no">05</span>
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>
+        </span>
+        <h3>Electrical repairs</h3>
+        <p>Switches, sockets, fittings and small circuit faults.</p>
+        <a class="pick" href="#visit" data-trade="Electrical repairs">Select trade <span aria-hidden="true">&rarr;</span></a>
+      </li>
+      <li class="card crop rv">
+        <span class="card-no">06</span>
+        <span class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="14" height="6" rx="1"/><path d="M17 6h3v5H11v3"/><rect x="9" y="14" width="4" height="7" rx="1"/></svg>
+        </span>
+        <h3>Painting and surface prep</h3>
+        <p>Filling, sanding, primer and paint for walls, ceilings and woodwork.</p>
+        <a class="pick" href="#visit" data-trade="Painting and surface prep">Select trade <span aria-hidden="true">&rarr;</span></a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. HOW IT WORKS -->
+<section class="section dark grid-bg-dark" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow gold">PROCESS</p>
+      <h2 class="h2">How every visit works</h2>
+      <p class="sub">Five steps, the same every time, so you always know what comes next.</p>
+    </div>
+
+    <ol class="steps" id="steps">
+      <li class="step" style="--i:0">
+        <span class="step-dot"><span>1</span></span>
+        <h3>Share the job</h3>
+        <p>Tell us what needs doing and where, by form or WhatsApp.</p>
+      </li>
+      <li class="step" style="--i:1">
+        <span class="step-dot"><span>2</span></span>
+        <h3>Site walkthrough</h3>
+        <p>We visit at a time agreed with you and look at the work in person.</p>
+      </li>
+      <li class="step" style="--i:2">
+        <span class="step-dot"><span>3</span></span>
+        <h3>Written quote</h3>
+        <p>Scope and price on paper before any work starts.</p>
+      </li>
+      <li class="step" style="--i:3">
+        <span class="step-dot"><span>4</span></span>
+        <h3>Clean execution</h3>
+        <p>The work is done to the quote, and the site is kept tidy.</p>
+      </li>
+      <li class="step" style="--i:4">
+        <span class="step-dot"><span>5</span></span>
+        <h3>Final check</h3>
+        <p>We walk through the finished work with you before we leave.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. FORM -->
+<section class="section" id="visit">
+  <div class="wrap visit-row">
+    <div class="visit-copy">
+      <p class="eyebrow">REQUEST A SITE VISIT</p>
+      <h2 class="h2">Tell us about the job</h2>
+      <p class="sub">Fill in the form and your message opens in WhatsApp, ready to send. We reply to agree a visit time.</p>
+      <p class="hours mono">Hours: placeholder</p>
+    </div>
+
+    <div class="form-card crop rv" id="form-card">
+      <span class="ring" aria-hidden="true"></span>
+      <form id="visit-form" novalidate>
+        <div class="field">
+          <label for="job">Job type</label>
+          <select id="job" name="job">
+            <option>Plumbing repairs</option>
+            <option>Bathroom and room renovations</option>
+            <option>Tiling and waterproofing</option>
+            <option>Ceilings and partitions</option>
+            <option>Electrical repairs</option>
+            <option>Painting and surface prep</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="area">Area / neighbourhood</label>
+          <input id="area" name="area" type="text" placeholder="e.g. your area" autocomplete="off">
+        </div>
+
+        <fieldset class="field seg-field">
+          <legend>Urgency</legend>
+          <div class="seg">
+            <input type="radio" name="urgency" id="u1" value="Today">
+            <input type="radio" name="urgency" id="u2" value="This week" checked>
+            <input type="radio" name="urgency" id="u3" value="Flexible">
+            <span class="seg-hl" aria-hidden="true"></span>
+            <label for="u1">Today</label>
+            <label for="u2">This week</label>
+            <label for="u3">Flexible</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="details">Details</label>
+          <textarea id="details" name="details" rows="4" placeholder="What needs doing? Anything we should know before visiting?"></textarea>
+        </div>
+
+        <button class="btn btn-blue shine btn-block" type="submit" id="submit" disabled>Request a visit</button>
+        <p class="note nojs-note">This button needs JavaScript to open WhatsApp. Please turn it on, or contact the business directly.</p>
+        <p class="note js-note">Opens WhatsApp with your message. Nothing is sent until you press send there.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-name">Spirit Level Works</p>
+    <p class="foot-line">Home renovation &amp; plumbing &middot; Sample design for a made-up business.</p>
+  </div>
+</footer>
+
+</body>
+</html>
